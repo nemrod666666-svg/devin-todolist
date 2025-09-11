@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<title>To-Do List</title>
+</head>
+<body>
+<h1>Ma liste de tâches</h1>
+
+<form action="/ajouter" method="post">
+  <input type="text" name="tache" placeholder="Nouvelle tâche" required/>
+  <button type="submit">Ajouter</button>
+</form>
+
+<ul>
+  {% for i, tache in enumerate(taches) %}
+  <li>{{ tache }} <a href="/supprimer/{{ i }}">Supprimer</a></li>
+  {% endfor %}
+</ul>
+
+</body>
+</html>
