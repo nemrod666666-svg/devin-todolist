@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter une tâche - Liste de Tâches{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-plus"></i> Ajouter une nouvelle tâche
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="titre" class="form-label">
+                            <i class="fas fa-heading"></i> Titre de la tâche *
+                        </label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="titre" 
+                               name="titre" 
+                               required 
+                               maxlength="100"
+                               placeholder="Entrez le titre de votre tâche">
+                        <div class="form-text">Le titre est obligatoire (maximum 100 caractères)</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">
+                            <i class="fas fa-align-left"></i> Description (optionnelle)
+                        </label>
+                        <textarea class="form-control" 
+                                  id="description" 
+                                  name="description" 
+                                  rows="4"
+                                  maxlength="500"
+                                  placeholder="Décrivez votre tâche en détail..."></textarea>
+                        <div class="form-text">Description optionnelle (maximum 500 caractères)</div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Ajouter la tâche
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-focus sur le champ titre
+    document.getElementById('titre').focus();
+    
+    // Compteur de caractères pour le titre
+    const titreInput = document.getElementById('titre');
+    const descriptionInput = document.getElementById('description');
+    
+    function updateCharCount(input, maxLength) {
+        const remaining = maxLength - input.value.length;
+        const helpText = input.nextElementSibling;
+        if (remaining < 20) {
+            helpText.classList.add('text-warning');
+        } else {
+            helpText.classList.remove('text-warning');
+        }
+    }
+    
+    titreInput.addEventListener('input', function() {
+        updateCharCount(this, 100);
+    });
+    
+    descriptionInput.addEventListener('input', function() {
+        updateCharCount(this, 500);
+    });
+});
+</script>
+{% endblock %}
